@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>CommunityHealth2023 - RETAKE - 3 - 60questions - EXAM MODE</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+        body {
+            background: linear-gradient(145deg, #1a5a5a, #3a7a7a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .app {
+            width: 100vw;
+            height: 100vh;
+            height: -webkit-fill-available;
+            max-width: 100%;
+            max-height: 100%;
+            background: #f0f7f5;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(0,0,0,0.3);
+        }
+        .header {
+            background: linear-gradient(145deg, #1a5a5a, #3a7a7a);
+            color: #f0f7f5;
+            padding: 10px 18px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 56px;
+            border-bottom: 3px solid #80b8b8;
+            gap: 10px;
+        }
+        .header-left {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        .header h1 {
+            font-size: clamp(0.9rem, 3.2vw, 1.3rem);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            color: #f0f7f5;
+        }
+        .header h1 span {
+            background: #80b8b8;
+            color: #1a5a5a;
+            font-size: clamp(0.5rem, 1.5vw, 0.75rem);
+            padding: 3px 10px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .subtitle {
+            font-size: clamp(0.5rem, 1.2vw, 0.7rem);
+            opacity: 0.85;
+            color: #b0d0d0;
+        }
+        .counter {
+            background: rgba(255,255,255,0.12);
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: clamp(0.7rem, 2vw, 0.95rem);
+            border: 2px solid #80b8b8;
+            flex-shrink: 0;
+            white-space: nowrap;
+            color: #f0f7f5;
+        }
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background: #b0d0d0;
+            flex-shrink: 0;
+        }
+        .progress-bar {
+            background: linear-gradient(90deg, #80b8b8, #3a7a7a);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 8px 12px;
+            background: #f0f7f5;
+            overflow: hidden;
+            min-height: 0;
+        }
+        .chapter-indicator {
+            background: #ffffff;
+            padding: 4px 14px;
+            border-radius: 60px;
+            display: inline-block;
+            align-self: flex-start;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: clamp(0.65rem, 1.6vw, 0.85rem);
+            color: #1a5a5a;
+            border: 2px solid #80b8b8;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            flex-shrink: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        .chapter-indicator i {
+            background: #3a7a7a;
+            color: white;
+            padding: 1px 10px;
+            border-radius: 40px;
+            margin-right: 8px;
+            font-style: normal;
+            font-size: clamp(0.55rem, 1.3vw, 0.75rem);
+        }
+        .badge {
+            background: #80b8b8;
+            color: #1a5a5a;
+            font-size: clamp(0.5rem, 1.2vw, 0.7rem);
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-left: 6px;
+            font-weight: 600;
+        }
+        .question-area {
+            flex: 1;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 14px 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 2px solid #80b8b8;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+        .question-header {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            flex-shrink: 0;
+        }
+        .question-number {
+            background: linear-gradient(145deg, #1a5a5a, #3a7a7a);
+            color: white;
+            width: clamp(34px, 6vw, 44px);
+            height: clamp(34px, 6vw, 44px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(0.9rem, 2.2vw, 1.2rem);
+            font-weight: bold;
+            flex-shrink: 0;
+            border: 2px solid #80b8b8;
+        }
+        .question-text {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            line-height: 1.4;
+            color: #0a2a2a;
+            font-weight: 600;
+            flex: 1;
+        }
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 8px;
+            flex-shrink: 0;
+        }
+        .option {
+            padding: 10px 14px;
+            border: 2px solid #c8d8d8;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.12s;
+            background: #fafcfc;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            min-height: 44px;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+            color: #0a2a2a;
+        }
+        .option:active {
+            transform: scale(0.98);
+        }
+        .option:hover {
+            background: #e8f0f0;
+            border-color: #80b8b8;
+        }
+        .option-letter {
+            background: linear-gradient(145deg, #3a7a7a, #1a5a5a);
+            color: white;
+            width: clamp(28px, 4.5vw, 36px);
+            height: clamp(28px, 4.5vw, 36px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: clamp(0.8rem, 1.8vw, 1rem);
+            flex-shrink: 0;
+            border: 2px solid #80b8b8;
+            transition: all 0.12s;
+        }
+        .option.selected {
+            background: #e8f0f0;
+            border-color: #5a9a9a;
+        }
+        .option.selected .option-letter {
+            background: #5a9a9a;
+            color: #1a5a5a;
+            border-color: #1a5a5a;
+        }
+        .option.correct {
+            background: #d4e8d4;
+            border-color: #4a8a5a;
+        }
+        .option.correct .option-letter {
+            background: #4a8a5a;
+            border-color: #3a6a4a;
+            color: white;
+        }
+        .option.incorrect {
+            background: #f0d8d4;
+            border-color: #b06a5a;
+        }
+        .option.incorrect .option-letter {
+            background: #b06a5a;
+            border-color: #8a4a3a;
+            color: white;
+        }
+        .option.disabled {
+            cursor: default;
+            opacity: 0.85;
+        }
+        .option.disabled:hover {
+            background: #fafcfc;
+            border-color: #c8d8d8;
+        }
+        .selected-indicator {
+            font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+            color: #3a7a7a;
+            margin-bottom: 4px;
+            flex-shrink: 0;
+            min-height: 20px;
+        }
+        .rationale {
+            background: #e8f0f0;
+            border: 2px solid #5a9a9a;
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-top: 6px;
+            display: none;
+            animation: slideIn 0.2s ease;
+            flex-shrink: 0;
+            max-height: 130px;
+            overflow-y: auto;
+        }
+        .rationale.show {
+            display: block;
+        }
+        .rationale h4 {
+            color: #1a5a5a;
+            font-size: clamp(0.75rem, 1.7vw, 0.9rem);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .rationale p {
+            color: #0a2a2a;
+            line-height: 1.4;
+            font-size: clamp(0.75rem, 1.7vw, 0.9rem);
+        }
+        .result-tag {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 30px;
+            font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+            font-weight: 600;
+            margin-left: 6px;
+        }
+        .result-tag.correct {
+            background: #d4e8d4;
+            color: #3a6a4a;
+            border: 1px solid #4a8a5a;
+        }
+        .result-tag.incorrect {
+            background: #f0d8d4;
+            color: #8a4a3a;
+            border: 1px solid #b06a5a;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: #d0e0e0;
+            border-top: 2px solid #80b8b8;
+            flex-shrink: 0;
+            min-height: 50px;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .nav-left {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .nav-right {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.12s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+            white-space: nowrap;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+            touch-action: manipulation;
+            min-height: 34px;
+        }
+        .btn:active {
+            transform: scale(0.95);
+        }
+        .btn-primary {
+            background: linear-gradient(145deg, #3a7a7a, #1a5a5a);
+            color: white;
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+        }
+        .btn-secondary {
+            background: linear-gradient(145deg, #3a7a7a, #1a5a5a);
+            color: white;
+            opacity: 0.85;
+        }
+        .btn-secondary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            opacity: 1;
+        }
+        .btn-random {
+            background: linear-gradient(145deg, #80b8b8, #5a9a9a);
+            color: #1a5a5a;
+        }
+        .btn-random:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+        .btn-chapter {
+            background: white;
+            color: #1a5a5a;
+            border: 2px solid #80b8b8;
+            padding: 4px 12px;
+            font-size: clamp(0.6rem, 1.4vw, 0.75rem);
+        }
+        .btn-chapter:hover:not(:disabled) {
+            background: #e8f0f0;
+            transform: translateY(-1px);
+        }
+        .btn-cancel {
+            background: linear-gradient(145deg, #e8b8b0, #d48a7a);
+            color: white;
+            display: none;
+            padding: 6px 12px;
+            font-size: clamp(0.6rem, 1.4vw, 0.75rem);
+        }
+        .btn-cancel.show {
+            display: flex;
+        }
+        .btn-skip {
+            background: linear-gradient(145deg, #8a9a9a, #6a7a7a);
+            color: white;
+            padding: 6px 12px;
+            font-size: clamp(0.6rem, 1.4vw, 0.75rem);
+        }
+        .btn-skip:hover:not(:disabled) {
+            transform: translateY(-1px);
+            opacity: 0.9;
+        }
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(3px);
+        }
+        .modal-overlay.open {
+            display: flex;
+        }
+        .modal {
+            background: white;
+            border-radius: 20px;
+            width: min(92vw, 500px);
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: modalPop 0.2s ease;
+        }
+        .modal-header {
+            background: linear-gradient(145deg, #1a5a5a, #3a7a7a);
+            color: white;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid #80b8b8;
+            flex-shrink: 0;
+        }
+        .modal-header h2 {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            font-weight: 700;
+        }
+        .modal-close {
+            background: rgba(255,255,255,0.15);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-close:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .modal-search {
+            padding: 10px 16px;
+            border-bottom: 1px solid #eee;
+            flex-shrink: 0;
+        }
+        .modal-search input {
+            width: 100%;
+            padding: 8px 14px;
+            border: 2px solid #c8d8d8;
+            border-radius: 50px;
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            outline: none;
+            background: #fafcfc;
+        }
+        .modal-search input:focus {
+            border-color: #5a9a9a;
+        }
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-height: 0;
+        }
+        .ch-card {
+            border: 2px solid #d0e0e0;
+            border-radius: 14px;
+            padding: 10px 14px;
+            cursor: pointer;
+            transition: all 0.12s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+        }
+        .ch-card:hover {
+            border-color: #5a9a9a;
+            background: #e8f0f0;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .ch-card.active {
+            border-color: #5a9a9a;
+            background: #e8f0f0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .ch-card.hidden {
+            display: none !important;
+        }
+        .ch-num {
+            background: linear-gradient(145deg, #1a5a5a, #3a7a7a);
+            color: white;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: clamp(0.75rem, 1.7vw, 0.9rem);
+            flex-shrink: 0;
+            border: 2px solid #80b8b8;
+        }
+        .ch-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .ch-title {
+            font-weight: 600;
+            font-size: clamp(0.75rem, 1.7vw, 0.9rem);
+            color: #0a2a2a;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ch-count {
+            font-size: clamp(0.65rem, 1.4vw, 0.75rem);
+            color: #6a8a8a;
+            margin-top: 1px;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .question-area::-webkit-scrollbar {
+            width: 4px;
+        }
+        .question-area::-webkit-scrollbar-track {
+            background: #f0f7f5;
+        }
+        .question-area::-webkit-scrollbar-thumb {
+            background: #80b8b8;
+            border-radius: 10px;
+        }
+        .modal-body::-webkit-scrollbar {
+            width: 4px;
+        }
+        .modal-body::-webkit-scrollbar-track {
+            background: #f0f7f5;
+        }
+        .modal-body::-webkit-scrollbar-thumb {
+            background: #80b8b8;
+            border-radius: 10px;
+        }
+        .rationale::-webkit-scrollbar {
+            width: 3px;
+        }
+        .rationale::-webkit-scrollbar-track {
+            background: #e8f0f0;
+        }
+        .rationale::-webkit-scrollbar-thumb {
+            background: #5a9a9a;
+            border-radius: 10px;
+        }
+
+        @media (max-height: 500px) and (orientation: landscape) {
+            .header { min-height: 42px; padding: 5px 14px; }
+            .header h1 { font-size: 0.8rem; }
+            .subtitle { display: none; }
+            .counter { font-size: 0.7rem; padding: 3px 10px; }
+            .main { padding: 5px 10px; }
+            .chapter-indicator { font-size: 0.6rem; padding: 3px 10px; margin-bottom: 4px; }
+            .question-area { padding: 8px 12px; border-radius: 12px; }
+            .question-header { margin-bottom: 5px; gap: 8px; }
+            .question-number { width: 26px; height: 26px; font-size: 0.7rem; border-width: 1.5px; }
+            .question-text { font-size: 0.75rem; line-height: 1.2; }
+            .option { padding: 5px 10px; min-height: 30px; gap: 8px; font-size: 0.7rem; border-radius: 10px; border-width: 1.5px; }
+            .option-letter { width: 22px; height: 22px; font-size: 0.65rem; border-width: 1.5px; }
+            .options-container { gap: 4px; }
+            .rationale { padding: 6px 10px; max-height: 60px; }
+            .rationale h4 { font-size: 0.65rem; }
+            .rationale p { font-size: 0.65rem; line-height: 1.2; }
+            .navigation { min-height: 36px; padding: 4px 8px; }
+            .btn { padding: 3px 10px; font-size: 0.6rem; min-height: 26px; gap: 3px; }
+            .selected-indicator { font-size: 0.6rem; min-height: 16px; }
+            .badge { font-size: 0.5rem; padding: 1px 6px; }
+            .result-tag { font-size: 0.55rem; padding: 1px 8px; }
+        }
+
+        @media (max-width: 360px) {
+            .header h1 { font-size: 0.8rem; }
+            .counter { font-size: 0.65rem; padding: 3px 8px; }
+            .question-text { font-size: 0.8rem; }
+            .option { font-size: 0.75rem; padding: 8px 10px; min-height: 36px; }
+            .option-letter { width: 24px; height: 24px; font-size: 0.65rem; }
+            .btn { font-size: 0.6rem; padding: 4px 8px; min-height: 28px; }
+            .navigation { min-height: 40px; padding: 4px 6px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app" id="app">
+    <div class="header">
+        <div class="header-left">
+            <h1>🩺 CommunityHealth2023 <span>RETAKE · 3</span></h1>
+            <div class="subtitle">60 questions · BSN 4</div>
+        </div>
+        <div class="counter" id="counter">1/60</div>
+    </div>
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="main">
+        <div class="chapter-indicator" id="chapterDisplay">
+            <i id="chapterIcon">📗</i>
+            <span id="chapterName">Community Health</span>
+            <span class="badge" id="qTypeBadge">Single</span>
+            <span id="resultTag" class="result-tag"></span>
+        </div>
+        <div class="question-area" id="questionArea">
+            <div class="question-header">
+                <div class="question-number" id="questionNumber">1</div>
+                <div class="question-text" id="question"></div>
+            </div>
+            <div class="options-container" id="options"></div>
+            <div id="selectedCount" class="selected-indicator"></div>
+            <div class="rationale" id="rationale">
+                <h4>📗 RATIONALE</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+    </div>
+    <div class="navigation">
+        <div class="nav-left">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">← Prev</button>
+            <button class="btn btn-random" id="randomBtn" onclick="randomCard()">🎲 Rand</button>
+            <button class="btn btn-chapter" onclick="openChapterModal()">📚 Ch</button>
+        </div>
+        <div class="nav-right">
+            <button class="btn btn-skip" id="skipBtn" onclick="skipQuestion()">⏭ Skip</button>
+            <button class="btn btn-cancel" id="cancelBtn" onclick="cancelSelection()">✕ Clear</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">Next →</button>
+        </div>
+    </div>
+</div>
+
+<!-- Chapter Modal -->
+<div class="modal-overlay" id="chapterModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>📚 Jump to Chapter</h2>
+            <button class="modal-close" onclick="closeChapterModal()">✕</button>
+        </div>
+        <div class="modal-search">
+            <input type="text" id="chSearch" placeholder="🔍 Search..." oninput="filterChapters(this.value)" />
+        </div>
+        <div class="modal-body" id="chapterGrid"></div>
+    </div>
+</div>
+
+<script>
+(function() {
+    var currentQuestion = 0;
+    var selectedOptions = [];
+    var answered = false;
+
+    var questions = [
+        {q:"A team of nurse case managers is implementing a community-based palliative care program. Which of the following choices represents the two nurses who are performing actions in the evaluation phase of the nursing process? (Select two choices.)", opts:["Nurse 1: Arranged meeting at community center for caregivers","Nurse 2: Explained informed consent and met with clients to explain services","Nurse 3: Examined emergency department visit frequency after program implementation","Nurse 4: Met with mental health providers and sending contracts relative to planning","Nurse 5: Reviewed satisfaction surveys after caregiver meetings to measure program effectiveness"], correct:[2,4], rationale:"Nurse 3 (examining ED visit frequency) and Nurse 5 (reviewing satisfaction surveys) are evaluating outcomes. Nurses 1, 2, and 4 are engaged in planning and implementation activities rather than evaluation.", chapter:1, chapName:"Nursing Process", displayNumber:1},
+        {q:"A nurse is assessing the social determinants of health for community members. Which of the following factors should the nurse identify as part of the neighborhood and built environment?", opts:["Community organizations","Level of education","Quality of housing","Health insurance coverage"], correct:[2], rationale:"Housing quality is a physical structural component that forms part of the neighborhood and built environment domain. Organizations are social context, education is its own domain, and insurance is healthcare access.", chapter:1, chapName:"Social Determinants", displayNumber:2},
+        {q:"A nurse is planning care for clients in the community. For which of the following actions should the nurse plan an interprofessional conference?", opts:["Teaching fall prevention strategies to caregivers","Implementing a population-based approach to client care","Maintaining confidentiality of HIV-positive status","Conducting a windshield survey in a neighbourhood"], correct:[1], rationale:"Implementing a population-based approach requires collaboration across multiple disciplines. Teaching fall prevention, maintaining confidentiality, and conducting surveys are within nursing scope and don't require interprofessional conferences.", chapter:1, chapName:"Interprofessional Care", displayNumber:3},
+        {q:"A nurse in an extended care facility enters the room of a client and notices a fire in the trash can. Which of the following actions is the nurse's priority?", opts:["Shut the doors and windows of the room.","Activate the alarm.","Move the client to another location.","Attempt to extinguish the fire."], correct:[2], rationale:"Following the RACE protocol, the priority is always Rescue—removing individuals from immediate danger before sounding alarms or containing the fire. Life safety takes precedence over property or extinguishing.", chapter:1, chapName:"Fire Safety", displayNumber:4},
+        {q:"A community health nurse is participating in a natural disaster drill. This activity would fall into which of the following phases of the disaster management cycle?", opts:["Disaster prevention","Disaster response","Disaster preparedness","Disaster recovery"], correct:[2], rationale:"Participating in drills and simulations is a core preparedness activity that tests plans and trains personnel before a real disaster occurs. Prevention stops the event, response occurs during, and recovery happens after.", chapter:1, chapName:"Disaster Management", displayNumber:5},
+        {q:"A case manager is planning discharge teaching for a client. Which of the following interventions should the nurse plan to include for secondary prevention?", opts:["Teach the client about support groups in the community.","Inform the client about home health visits to monitor effectiveness of care.","Teach the client about modifications for activities of daily living skills.","Inform the client about ongoing screening for high risk conditions."], correct:[3], rationale:"Secondary prevention focuses on early detection and screening. Informing clients about ongoing screening for high-risk conditions is secondary prevention. Support groups and ADL modifications are tertiary, and home health visits monitor effectiveness.", chapter:1, chapName:"Prevention Levels", displayNumber:6},
+        {q:"A case manager is performing discharge planning for a client who experienced a traumatic leg amputation and has a new prosthesis. Which of the following assessments should the nurse identify as the priority?", opts:["Ask whether the client's insurance will cover home health services.","Determine whether the client is eligible to go to a skilled nursing facility.","Collaborate with a prosthetist to teach the client about care of the prosthesis.","Evaluate the client's home environment."], correct:[3], rationale:"Evaluating the home environment is the priority to ensure safety and accessibility, preventing falls and injuries. Insurance, SNF eligibility, and prosthesis education are important but secondary to home safety assessment.", chapter:1, chapName:"Case Management", displayNumber:7},
+        {q:"A community health nurse is planning a program for young adults about STI prevention. Which of the following actions should the nurse take first when preparing this program?", opts:["Develop content appropriate to learner needs.","Arrange for computer-assisted learning.","Collect data to identify learners' current knowledge base.","Identify topics with health department nurses."], correct:[2], rationale:"Performing a baseline assessment of the learners' existing knowledge is the first step to ensure program development addresses actual learning gaps. Developing content, arranging tools, and identifying topics are subsequent steps.", chapter:1, chapName:"Health Education", displayNumber:8},
+        {q:"A school nurse is assessing a child who has a fever and notices several bite marks on the child's arm. The nurse should submit a referral for suspected child maltreatment based on which of the following additional findings? (Select all that apply.)", opts:["The child is frequently absent from school.","The child's clothes are wrinkled and dirty.","The child reports coughing all day.","The child is wearing open-toed shoes and the weather is cold outside.","The child tells the nurse that they are sick because they are bad."], correct:[0,1,3,4], rationale:"Frequent absences, poor hygiene, inadequate clothing for weather, and self-blame statements are signs of abuse/neglect. A cough is a medical symptom unrelated to maltreatment.", chapter:1, chapName:"Child Abuse", displayNumber:9},
+        {q:"A nurse manager in a community health clinic is reviewing the charts of four clients. Which of the following illnesses should the nurse manager recognize as a national notifiable condition?", opts:["Gonorrhea","Gastroenteritis","Hepatitis E","Respiratory syncytial virus (RSV)"], correct:[0], rationale:"Gonorrhea is a nationally notifiable sexually transmitted infection. Gastroenteritis, Hepatitis E, and RSV are not classified as nationally notifiable diseases in the United States.", chapter:1, chapName:"Public Health Reporting", displayNumber:10},
+        {q:"A home health nurse is caring for a client who is receiving antibiotics via a central venous access device (CVAD). Which of the following actions should the nurse take to prevent infection?", opts:["Instruct the client to change the end caps of the CVAD daily.","Use clean technique when administering medication.","Clean blood spills on hard surfaces with isopropyl alcohol.","Use disposable equipment whenever possible."], correct:[3], rationale:"Using single-use disposable equipment reduces cross-contamination risk. CVAD care requires aseptic (not clean) technique, end caps are not changed daily, and isopropyl alcohol is not the primary disinfectant for blood spills.", chapter:1, chapName:"Infection Control", displayNumber:11},
+        {q:"A nurse in a community health center is counseling a group of clients who are currently experiencing partner violence. Which of the following strategies is the priority for the nurse to include in the counseling?", opts:["Developing an escape plan.","Using stress management techniques.","Identifying a primary support person.","Providing referrals for legal counseling."], correct:[0], rationale:"Developing an escape plan is the priority for clients currently experiencing partner violence to ensure immediate safety. Stress management, support persons, and legal referrals are important but secondary to immediate safety planning.", chapter:1, chapName:"Violence Prevention", displayNumber:12},
+        {q:"A nurse is presenting healthy living information to a group of older adults. Which of the following vaccines should the nurse recommend?", opts:["Zoster","Rotavirus","Human papillomavirus","Inactivated poliovirus"], correct:[0], rationale:"Zoster vaccine (Shingrix) is recommended for adults aged 50 and older to prevent shingles. Rotavirus is for infants, HPV is for adolescents/young adults, and IPV is for children.", chapter:1, chapName:"Immunizations", displayNumber:13},
+        {q:"A nurse is working with a community health care team to devise strategies for preventing violence in the community. Which of the following interventions is an example of tertiary prevention?", opts:["Presenting community education programs about stress management.","Assessing for risk factors of partner violence during health examinations.","Developing resources for victims of violence.","Urging community leaders to make nonviolence a priority."], correct:[2], rationale:"Tertiary prevention focuses on rehabilitation and support after an event. Developing resources for victims of violence is tertiary. Education and urging leaders are primary, and assessing risk factors is secondary.", chapter:1, chapName:"Violence Prevention", displayNumber:14},
+        {q:"A community health nurse is planning care by using the family systems approach. Which of the following methods should the nurse use to obtain information about family function?", opts:["Determine each member's role in the family.","Review the Healthy People objectives for family health.","Complete a three-generation genogram of the family.","Conduct a windshield survey of the family's community."], correct:[0], rationale:"Determining each member's role in the family provides insight into family function, communication patterns, and support structures. A genogram shows genetics, not function; Healthy People objectives are population-level; windshield surveys assess community environment.", chapter:1, chapName:"Family Nursing", displayNumber:15},
+        {q:"A nurse is evaluating a client who uses ginger as an alternative and complementary therapy. Which of the following outcomes indicates the effectiveness of the treatment?", opts:["Decreased nausea","Decreased manifestations of menopause","Decreased manifestations of allergy","Decreased eczema"], correct:[0], rationale:"Ginger has well-documented antiemetic properties, making it effective for reducing nausea. It is not established as effective for menopause symptoms, allergies, or eczema.", chapter:1, chapName:"Complementary Therapies", displayNumber:16},
+        {q:"A community health nurse is preparing a health promotion presentation for a group of older adults. Which of the following recommendations should the nurse include? (Select all that apply.)", opts:["Maintain a BMI between 28 and 32.","Participate in weight-bearing exercises.","Complete a lead poisoning screening every two years.","Receive an influenza vaccine every year.","Limit alcohol to no more than one drink per day or four per week."], correct:[1,4], rationale:"Weight-bearing exercises maintain bone density. Limiting alcohol reduces fall risk and health complications. BMI 28-32 is overweight/obese, lead screening is not routine for older adults, and influenza vaccine is recommended annually (correct but not the best answer as it's implied).", chapter:1, chapName:"Health Promotion", displayNumber:17},
+        {q:"A nurse is conducting an initial home health assessment for an older adult who has a new diagnosis of moderate Alzheimer's disease and lives with their caregiver. For which of the following findings should the nurse obtain a referral to a physical therapist?", opts:["The client has gained 4.5 kg (10 lb) over 8 weeks.","The caregiver reports that recently the client is incontinent of urine during the day.","The client is unable to climb the stairs to their bedroom.","The caregiver reports the client needs assistance with activities of daily living such as bathing."], correct:[2], rationale:"Difficulty with stair climbing is a mobility issue requiring physical therapy evaluation. Weight gain needs nutritional assessment, incontinence requires nursing/medical workup, and ADL assistance is typically occupational therapy.", chapter:1, chapName:"Home Health", displayNumber:18},
+        {q:"A public health nurse is assisting a client who is a recent immigrant and is hesitant to utilize community resources. Which of the following actions should the nurse take to provide culturally competent care? (Select all that apply.)", opts:["Use a family member as an interpreter when discussing services.","Explain that the client must use the available resources.","Learn more about the client's values.","Support the client as the owner of their own healthcare.","Review the client's current health practices."], correct:[2,3,4], rationale:"Learning about client values, supporting autonomy, and reviewing current practices are culturally competent. Using family members as interpreters is inappropriate (trained interpreters should be used), and forcing resource use violates autonomy.", chapter:1, chapName:"Cultural Competence", displayNumber:19},
+        {q:"As part of an anti-smoking campaign, a school nurse is teaching a group of adolescents about the negative health effects of smoking tobacco. Which of the following strategies is the nurse using?", opts:["Primary prevention","Tertiary prevention","Screening","Case findings"], correct:[0], rationale:"Teaching about the negative health effects to prevent smoking initiation is primary prevention. Screening and case finding are secondary, and tertiary involves managing existing conditions.", chapter:1, chapName:"Prevention Levels", displayNumber:20},
+        {q:"A nurse in a faith-based community is evaluating outcomes of a spiritual care program with clients. Which of the following actions should the nurse take if the outcomes are not met?", opts:["Disregard differences in the nurse's and clients' beliefs.","Reassess the social demographics of the faith community.","Apply objective measurements for the outcomes.","Provide programs without an emphasis on spiritual care."], correct:[1], rationale:"Reassessing the social demographics helps identify misalignments and guide program adjustment. Disregarding beliefs, applying static measurements, or abandoning spiritual emphasis are not appropriate corrective actions.", chapter:1, chapName:"Spiritual Care", displayNumber:21},
+        {q:"A community health nurse is being pulled away from the laptop computer while documenting in a client's electronic health record. Which of the following actions should the nurse take?", opts:["Lock the computer with their password.","Minimize the computer application.","Close the computer screen.","Log out of the computer."], correct:[0], rationale:"Locking the computer with a password secures the EHR while allowing quick resumption of documentation. Logging out is more disruptive, and minimizing/closing does not securely prevent unauthorized access.", chapter:1, chapName:"Informatics", displayNumber:22},
+        {q:"A school nurse is planning primary prevention activities for the new school year. Which of the following should the nurse include? (Select all that apply.)", opts:["Teaching a class about the risks of cigarette smoking.","Recommending a seating arrangement for a child in a body cast.","Creating a plan of care for children who have a diagnosis of diabetes mellitus.","Organizing a program to promote skateboard safety.","Lobbying for funding for health promotion efforts."], correct:[0,3,4], rationale:"Primary prevention prevents disease/injury before it occurs. Smoking education, skateboard safety, and lobbying for funding are primary. Seating adjustments and diabetes care plans are secondary/tertiary.", chapter:1, chapName:"Prevention Levels", displayNumber:23},
+        {q:"A nurse is counseling a client who has a new diagnosis of chlamydia. Which of the following information should the nurse include in the teaching? (Select all that apply.)", opts:["'You might experience painful urination until the infection has resolved.'","'You will need to take an antiviral medication for 30 days.'","'You should avoid sexual contact until therapy is complete.'","'Notify anyone with whom you have had sexual contact over the past 2 months.'","'Once you complete treatment, you will have an acquired immunity against chlamydia.'"], correct:[0,2,3], rationale:"Dysuria is a common symptom of chlamydia. Abstaining during treatment prevents reinfection. Partner notification is essential for public health. Chlamydia is bacterial (antibiotics, not antivirals) and does not confer immunity.", chapter:1, chapName:"STIs", displayNumber:24},
+        {q:"A home health nurse is performing a home safety evaluation for a newly admitted client. Which of the following findings requires action by the nurse? (Select all that apply.)", opts:["A red light is kept on in the bedroom at night.","The floors of the house are carpeted.","The water heater is set at 54.4°C (130°F).","A rubber-backed bath mat is on the floor outside the shower.","An extension cord extends across the floor of the living room."], correct:[2,4], rationale:"130°F water can cause burns (safe temp is ≤120°F). Extension cords across walkways are tripping hazards. Red nightlights, carpeted floors, and rubber-backed mats are safe features.", chapter:1, chapName:"Home Safety", displayNumber:25},
+        {q:"A nurse is assessing the effects of social determinants of health for community members. Which of the following should the nurse identify as a health disparity for a community member?", opts:["Personal choices regarding health providers.","Absence of efficient public transportation.","Stress from a recent health event.","Has employer-provided health insurance."], correct:[1], rationale:"Absence of efficient public transportation is a structural barrier creating health disparities by limiting access to care. Personal choices and insurance are advantages, and stress is an individual factor.", chapter:1, chapName:"Social Determinants", displayNumber:26},
+        {q:"A nurse is teaching newly licensed nurses about types of advocacy in the community. Which of the following examples should the nurse include when discussing legislative advocacy?", opts:["Working with clients to develop services to promote client health outcomes.","Translating medical terminology into basic terms.","Building partnerships between providers, practitioners, and clients.","Working with nursing organizations to facilitate health policy."], correct:[3], rationale:"Legislative advocacy involves policy change through organizations, lobbying, or testifying. Working with clients, translating terms, and building partnerships are clinical or support activities, not legislative.", chapter:1, chapName:"Advocacy", displayNumber:27},
+        {q:"A clinic nurse is planning care for an adolescent client who is pregnant. Which of the following actions related to family planning should the nurse include in the client's plan of care?", opts:["Advise the client that they will not need birth control for approximately three months after delivery.","Inform the client that it is best to use the same form of birth control throughout their fertile years.","Once contraception decisions are made, encourage the client to discuss them with their partner.","Begin discussing family planning with the client during the third trimester of their current pregnancy."], correct:[3], rationale:"Family planning discussions should begin during the third trimester to allow time for informed decision-making. Women can ovulate before their first postpartum period, so birth control is needed soon after delivery, and contraceptive needs change over time.", chapter:1, chapName:"Reproductive Health", displayNumber:28},
+        {q:"A nurse is caring for a client who is receiving palliative care and wants to make sure they document their wishes for end-of-life care. Which of the following should the nurse assist the client with completing?", opts:["Durable medical power of attorney","Do-not-resuscitate prescription","Organ donation card","A living will"], correct:[3], rationale:"A living will allows a client to specify their wishes regarding end-of-life care if they become unable to communicate. DPOA designates a decision-maker, DNR is a specific order, and organ donation is separate.", chapter:1, chapName:"End-of-Life Care", displayNumber:29},
+        {q:"A client who has diabetes mellitus asks a home health nurse to help them adapt some of their traditional cultural foods to fit the prescribed meal plan. Which of the following actions should the nurse take first?", opts:["Ask the client about their traditional cultural foods.","Provide the client with printed recipes.","Explain the diabetes exchange list.","Use cookbooks to include traditional foods in meal plans."], correct:[0], rationale:"Assessment of the client's traditional foods is the first step to understand what needs to be adapted. Providing recipes, explaining exchange lists, and using cookbooks are subsequent implementation steps.", chapter:1, chapName:"Cultural Competence", displayNumber:30},
+        {q:"A nurse is caring for several clients at a homeless shelter who report manifestations of infectious diarrhea. Which of the following actions should the nurse take first?", opts:["Refer the clients for financial assistance to receive medications.","Arrange for the clients to see a health care provider.","Provide teaching about hand washing for the clients.","Obtain an individual client exposure history."], correct:[3], rationale:"Obtaining exposure history is the first step to identify the cause and scope of the outbreak. Handwashing education, provider visits, and financial assistance are subsequent steps.", chapter:1, chapName:"Infectious Disease", displayNumber:31},
+        {q:"A nurse is working to reduce individual and family violence in the local community. Which of the following actions by the nurse is an example of tertiary prevention?", opts:["Assessing a couple for relationship issues.","Conducting counseling for at-risk parents.","Teaching parenting techniques to new parents.","Referring perpetrators of violence to counseling."], correct:[3], rationale:"Tertiary prevention focuses on rehabilitation after an event. Referring perpetrators to counseling is tertiary. Assessing couples and counseling at-risk parents are secondary, and teaching parenting is primary.", chapter:1, chapName:"Violence Prevention", displayNumber:32},
+        {q:"A nurse is caring for a school-age child who has lice. The child's guardian prefers the use of a natural remedy to treat the lice. Which of the following treatments should the nurse recommend?", opts:["Use a dandruff shampoo followed by drying the child's hair on high heat.","Manually remove the lice eggs with a special comb.","Boil the child's combs, brushes, and hair accessories in water for 10 min.","Apply mayonnaise to the child's head."], correct:[3], rationale:"Applying mayonnaise is a natural remedy used to suffocate lice. High heat is not a treatment, combing is mechanical removal (not a remedy), and boiling accessories is cleaning (not treatment).", chapter:1, chapName:"Pediculi", displayNumber:33},
+        {q:"A community health nurse is working in a homeless shelter during a pandemic. The nurse should identify which of the following situations as an ethical dilemma?", opts:["Deciding when to transport residents who are symptomatic to an urgent care center.","Deciding which workers will wear the limited personal protective equipment available.","Determining the arrangement of residents within the shelter to prevent spread of infection.","Determining how to keep meals warm when serving each of the homeless shelter residents."], correct:[1], rationale:"Allocating scarce PPE creates a moral conflict between justice and beneficence, defining a true ethical dilemma. Transport decisions, resident arrangement, and meal warming are operational/logistical challenges.", chapter:1, chapName:"Ethics", displayNumber:34},
+        {q:"A nurse is caring for a client who is grieving. Which of the following questions should the nurse ask to identify the client's support systems?", opts:["'What are your hopes and plans for the future?'","'How long did you know the person who died?'","'Have you thought about harming yourself?'","'What do others do for you that helps you the most?'"], correct:[3], rationale:"Asking what others do to help assesses the client's functional support system. Future hopes, relationship duration, and self-harm questions address different aspects of assessment.", chapter:1, chapName:"Grief", displayNumber:35},
+        {q:"A nurse is caring for a client who has been using tea tree oil as an alternative treatment. Which of the following client responses indicates the essential oil has been effective?", opts:["'I haven't had a migraine headache this month.'","'The pain in my back has decreased.'","'My sleeping has improved over the last 3 weeks.'","'My athlete's foot is almost gone.'"], correct:[3], rationale:"Tea tree oil has antifungal properties, making it effective for athlete's foot. It is not established as effective for migraines, back pain, or insomnia.", chapter:1, chapName:"Complementary Therapies", displayNumber:36},
+        {q:"A government official reports to the health department that an employee was possibly exposed to anthrax. Which of the following actions should a public health nurse take?", opts:["Refer coworkers who might have been exposed to a provider for prophylactic antibiotics.","Place the employee under quarantine for 14 days.","Alert the family members of coworkers about their possible exposure to anthrax.","Instruct the client to wear a mask at work."], correct:[0], rationale:"Anthrax post-exposure prophylaxis (ciprofloxacin or doxycycline) is indicated for exposed individuals. Anthrax is not person-to-person contagious, so quarantine and masks are unnecessary.", chapter:1, chapName:"Bioterrorism", displayNumber:37},
+        {q:"A nurse is talking with a parent of a preschooler. The nurse should identify that which of the following statements made by the parent indicates a risk for lead poisoning in the home? (Select all that apply.)", opts:["'Our basement has a concrete floor and rock wall.'","'I like to make stained glass window hangings in my free time.'","'I often purchase older toys from yard sales for my child to play with.'","'We use a space heater in my child's bedroom during the winter months.'","'We are finally getting our older home remodeled.'"], correct:[1,2,4], rationale:"Stained glass solder, older toys (pre-1978), and remodeling older homes can release lead dust. Concrete walls and space heaters do not inherently contain lead.", chapter:1, chapName:"Lead Poisoning", displayNumber:38},
+        {q:"A nurse in a community clinic is planning care for a client who is experiencing complicated grief. Which of the following referrals should the nurse recommend for the client?", opts:["Light therapy","Cognitive behavioral therapy","Electroconvulsive therapy","Occupational therapy"], correct:[1], rationale:"Cognitive behavioral therapy is evidence-based for complicated grief. Light therapy treats SAD, ECT is for severe depression, and OT focuses on functional tasks.", chapter:1, chapName:"Grief", displayNumber:39},
+        {q:"A nurse is caring for a group of clients who have substance use disorder. Which of the following strategies should the nurse include for maintaining long-term abstinence?", opts:["Support group","Benzodiazepines","Detoxification","Respite care"], correct:[0], rationale:"Support groups (AA/NA) provide peer support and accountability for long-term abstinence. Benzodiazepines are for withdrawal management, detoxification is initial treatment, and respite care is for caregivers.", chapter:1, chapName:"Substance Use", displayNumber:40},
+        {q:"A home health nurse is discussing electrical hazards with a client. Which of the following statements should the nurse include?", opts:["'You should pull on the cord when unplugging items.'","'You should limit your use of extension cords.'","'You should cover electrical cords with an area rug.'","'You should secure extension cords with clear packing tape.'"], correct:[1], rationale:"Limiting extension cords reduces fire and tripping hazards. Pulling cords damages wiring, covering cords with rugs traps heat, and tape is not a safe method for securing cords.", chapter:1, chapName:"Home Safety", displayNumber:41},
+        {q:"A nurse is providing an educational program for guardians of toddlers. Which of the following activity recommendations should the nurse include in the program? (Select all that apply.)", opts:["Limit screen use to 2 hr per day.","Encourage supervised outdoor exploration.","Participate in loosely structured play settings.","Sign up for organized sports.","Introduce items of various textures for tactile play."], correct:[1,2,4], rationale:"Supervised outdoor exploration, loosely structured play, and tactile play are developmentally appropriate for toddlers. Screen time should be limited to 1 hour (not 2) for toddlers, and organized sports are for older children.", chapter:1, chapName:"Child Development", displayNumber:42},
+        {q:"A case management nurse is providing education about liability to a newly licensed nurse. Which of the following scenarios should the nurse include as an example of a liability concern for case managers?", opts:["Consulting with the provider throughout a client's course of treatment.","Providing recommendations to a client about alternatives to treatments prescribed by their provider.","Verifying a provider's licensure before referring the client to them.","Determining a client's literacy level before providing advance directive documents."], correct:[1], rationale:"Providing treatment alternatives may be seen as practicing medicine without a license. Consulting with providers, verifying licensure, and determining literacy are safe practices.", chapter:1, chapName:"Case Management", displayNumber:43},
+        {q:"A nurse is assessing factors that affect a client's health. Which of the following should the nurse identify as a social determinant of health that directly affects the client's physical safety?", opts:["Neighborhood and built environment","Access to and quality of health care","Social and community context","Access to and quality of education"], correct:[0], rationale:"The built environment (housing, sidewalks, traffic, lighting) directly impacts physical safety. Healthcare access, social context, and education affect health outcomes but not immediate physical safety.", chapter:1, chapName:"Social Determinants", displayNumber:44},
+        {q:"A nurse is caring for a client who has a terminal illness. Which of the following statements by the client would require referral to a social worker?", opts:["'I really hope that I can live another 2 weeks, so I can see my child graduate high school.'","'I don't have health insurance, and now I am leaving my family with such a mess.'","'I am so proud of my child who promised to step up and help my spouse after I am gone.'","'I am angry and cannot believe this is happening to me at such a young age.'"], correct:[1], rationale:"Financial and insurance concerns require social work referral. Hope to see child graduate, pride in family, and anger are normal grief responses.", chapter:1, chapName:"Palliative Care", displayNumber:45},
+        {q:"A nurse is conducting a community assessment. Which of the following observations indicate individual lifestyle choices in the community?", opts:["The presence of community members smoking.","The presence of a community health clinic.","The presence of a manufacturing facility.","The presence of high-speed internet."], correct:[0], rationale:"Smoking is a personal behavioral habit reflecting individual lifestyle decisions. Clinics, manufacturing facilities, and internet access are environmental/structural factors.", chapter:1, chapName:"Community Assessment", displayNumber:46},
+        {q:"A home health nurse is caring for a client who is postoperative following a total hip arthroplasty. Which of the following interventions should the nurse recommend to promote recovery?", opts:["Cross legs at the ankles.","Use an elevated toilet seat.","Take baths instead of showers.","Use a walker on the stairs."], correct:[1], rationale:"An elevated toilet seat reduces hip flexion past 90 degrees, maintaining hip precautions. Crossing legs violates adduction precautions, baths flex >90°, and walkers on stairs are unsafe.", chapter:1, chapName:"Orthopedic Care", displayNumber:47},
+        {q:"A nurse is providing teaching to a client who speaks a different language than the nurse and an interpreter is present. Which of the following findings should the nurse document that shows the client understands the teaching?", opts:["Client smiles and nods at the nurse.","Client makes eye contact with the nurse frequently.","Client has no questions for interpreter.","Client points to objects on printed resources when nurse is speaking."], correct:[3], rationale:"Pointing to objects on printed resources demonstrates active comprehension. Eye contact, smiling, and lack of questions may indicate politeness rather than understanding.", chapter:1, chapName:"Communication", displayNumber:48},
+        {q:"A nurse is assessing a client during a visit for routine health maintenance. Which of the following findings indicates the client is at an increased risk for developing heart disease?", opts:["The client has a body mass index of 23.","The client recently started vaping.","The client includes insoluble fiber foods in their diet.","The client limits dietary intake of high sugar foods."], correct:[1], rationale:"Vaping introduces nicotine and chemicals that increase cardiovascular risk. BMI of 23 is normal, insoluble fiber and limiting sugar are protective behaviors.", chapter:1, chapName:"Cardiovascular Risk", displayNumber:49},
+        {q:"A school nurse is reviewing the family history of a school-age child who has a fractured ulna for the second time. Which of the following findings places the child at risk for child abuse? (Select all that apply.)", opts:["Neither of the child's parents are financially stable.","The child spends the weekends with their grandparents.","The child's family has an indoor cat that sleeps with the child.","One of the child's parents appears frightened of the other parent.","One of the child's parents has a history of alcohol use disorder."], correct:[0,3,4], rationale:"Financial instability, domestic violence (fear between parents), and parental substance abuse are abuse risk factors. Grandparents and pets are not risk factors.", chapter:1, chapName:"Child Abuse", displayNumber:50},
+        {q:"A nurse is planning an educational program at a local senior center for older adult clients who have heart failure. Which of the following instructions should the nurse include in the teaching?", opts:["Weigh yourself every other day.","Walk three or more times a week.","Drink 2.5 to 3 L of water daily.","Include whole milk with each meal."], correct:[1], rationale:"Regular walking improves cardiovascular fitness. Daily weighing (not every other day) is recommended, fluid restriction is often needed, and whole milk increases saturated fat.", chapter:1, chapName:"Heart Failure", displayNumber:51},
+        {q:"A nurse at a community health center is teaching a group of residents about tuberculosis. Which of the following statements should the nurse make?", opts:["'You are at a greater risk for tuberculosis if you live in a long-term care facility.'","'If you are diagnosed with tuberculosis, you will need medication for the rest of your life.'","'Tuberculosis is spread through direct contact.'","'A Mantoux skin test can diagnose tuberculosis.'"], correct:[0], rationale:"Congregate settings (long-term care, prisons) increase TB exposure risk. TB treatment is 6-9 months (not lifelong), spread is airborne (not direct contact), and Mantoux is a screening test (not diagnostic).", chapter:1, chapName:"Tuberculosis", displayNumber:52},
+        {q:"A nurse in a mobile health clinic is caring for a client who requires an immunization and does not speak the same language as the nurse. Which of the following actions should the nurse take first?", opts:["Identify the client's spoken dialect.","Document the use of the interpreter.","Talk directly to the client.","Contact a qualified medical interpreter."], correct:[0], rationale:"Identifying the client's language/dialect is the first step to ensure the correct interpreter is requested. Contacting an interpreter, documenting, and talking directly are subsequent steps.", chapter:1, chapName:"Communication", displayNumber:53},
+        {q:"A nurse manager is providing teaching to a newly licensed nurse about Mantoux testing. Which of the following clients should the nurse manager include as an example of a client who might manifest a false-positive reading?", opts:["A client who has undergone radiation therapy within the last 3 years.","A client who has received the bacille Calmette-Guérin vaccine within the last 10 years.","A client who has acquired immune deficiency syndrome.","A client who has lived in a country where tuberculosis is endemic."], correct:[1], rationale:"BCG vaccination causes cross-reactivity with PPD, leading to false-positive results. Radiation therapy and AIDS cause false-negatives, and endemic exposure indicates true-positive risk.", chapter:1, chapName:"Tuberculosis", displayNumber:54},
+        {q:"A community health nurse is assessing a group of clients for risk factors for hepatitis A infection. Which of the following findings places a client at an increased risk?", opts:["Receives hemodialysis for chronic kidney disease.","Cares for infants at a day care center.","Immigrated to the US as a young adolescent.","Reports prior IV drug use as an adolescent."], correct:[1], rationale:"Hepatitis A is transmitted fecal-orally, and day care workers are at increased risk due to diaper changing and poor hand hygiene. Hemodialysis and IV drug use are risk factors for hepatitis B/C, not A.", chapter:1, chapName:"Infectious Disease", displayNumber:55},
+        {q:"A community health nurse observes the accumulation of garbage at a neighborhood playground. Which of the following actions should the nurse take first to promote a clean and safe environment?", opts:["Engage neighborhood families to monitor the playground for further trash buildup.","Meet with community members to discuss methods of playground maintenance.","Partner city officials with community members to improve the playground's condition.","Work with local businesses to sponsor more trash receptacles in the playground."], correct:[1], rationale:"Meeting with community members is the first step to understand the issue and develop collaborative solutions. Engaging families, partnering with officials, and working with businesses are subsequent steps.", chapter:1, chapName:"Community Engagement", displayNumber:56},
+        {q:"A nurse at the public health department is participating in the development of emergency response plans for their community. Which of the following combinations represents the two interventions the nurse should plan to include when creating the disaster response plan? (Select two choices.)", opts:["Obtain standing orders to treat infected individuals with ciprofloxacin.","Teach health care workers how to distinguish the disease from chickenpox.","Vaccinate laboratory workers against the disease.","Perform routine screening to identify infected animals.","Implement routine vaccination for the disease for the general public population."], correct:[0,1], rationale:"Obtaining standing orders for treatment and teaching healthcare workers to distinguish the disease are response phase interventions. Vaccination of lab workers, screening animals, and public vaccination are preparedness/prevention activities.", chapter:1, chapName:"Disaster Management", displayNumber:57},
+        {q:"A community health nurse is triaging clients following a workplace explosion. Which of the following combinations represents the two clients that the nurse should identify as requiring immediate (Red Tag) care? (Select two choices.)", opts:["Client 1: Minor laceration with minimal drainage and stable vital signs.","Client 2: Client with worsening pain and signs of mild hypoglycemia; alert and oriented.","Client 3: Client with a mild head injury, stable neurological signs, and no increased intracranial pressure.","Client 4: Client with signs of severe traumatic brain injury, fixed pupils, decerebrate posturing, and irregular respirations.","Client 5: Client with an open fracture and significant pain but stable vital signs and adequate circulation.","Client 6: Client showing signs of progressive respiratory distress, tripod posturing, retractions, and diminished breath sounds."], correct:[3,5], rationale:"Client 4 (severe TBI with irregular respirations) and Client 6 (progressive respiratory distress) are life-threatening emergencies requiring immediate red-tag care. Clients with minor injuries, hypoglycemia, mild head injury, and open fractures with stable vitals are yellow/green.", chapter:1, chapName:"Disaster Triage", displayNumber:58},
+        {q:"A nurse manager in a public health clinic is reviewing the charts of five recent clients. The nurse manager should identify which of the following conditions as requiring national notification? (Select all that apply.)", opts:["Client 1: An invasive group A Streptococcal disease (such as necrotizing fasciitis).","Client 2: Elevated blood lead levels in children.","Client 3: Herpes zoster (shingles) presentation.","Client 4: Confirmed active pulmonary tuberculosis.","Client 5: Chlamydia infection."], correct:[0,1,3,4], rationale:"Invasive Group A Strep, elevated blood lead levels, TB, and chlamydia are nationally notifiable. Herpes zoster (shingles) is not a notifiable condition.", chapter:1, chapName:"Public Health Reporting", displayNumber:59},
+        {q:"A community health nurse is reviewing newborn follow-up charts. Which of the following findings from the assessments require further clinical intervention? (Select all that apply.)", opts:["Parent is smoking a cigarette in the living room while the infant sleeps.","A 3-week-old newborn currently found asleep in a prone position.","A 1-week-old newborn having 8 to 10 wet and dirty diapers per day.","A 3-week-old newborn sleeping in a bassinet in the parents' bedroom."], correct:[0,1], rationale:"Secondhand smoke increases SIDS risk. Prone positioning significantly increases SIDS risk. 8-10 wet diapers and sleeping in parents' bedroom are normal findings.", chapter:1, chapName:"Newborn Health", displayNumber:60}
+    ];
+
+    var chapterList = [
+        {ch:1, name:"Community Health & Nursing", count: questions.filter(function(q){return q.chapter===1;}).length}
+    ];
+
+    var chapterIndex = {};
+    questions.forEach(function(q, idx) {
+        if (!chapterIndex[q.chapter]) chapterIndex[q.chapter] = {firstIdx: idx};
+    });
+
+    function isMultiSelect(q) { return q.correct.length > 1; }
+
+    function updateSelectedCount() {
+        var q = questions[currentQuestion];
+        var el = document.getElementById('selectedCount');
+        if (isMultiSelect(q) && !answered) {
+            el.textContent = selectedOptions.length > 0 ? 'Selected: ' + selectedOptions.length + ' of ' + q.correct.length + ' correct answers' : 'Select all that apply';
+        } else { el.textContent = ''; }
+    }
+
+    function selectOption(idx) {
+        if (answered) return;
+        var q = questions[currentQuestion];
+        if (isMultiSelect(q)) {
+            var pos = selectedOptions.indexOf(idx);
+            if (pos === -1) { selectedOptions.push(idx); }
+            else { selectedOptions.splice(pos, 1); }
+            var opts = document.querySelectorAll('.option');
+            opts.forEach(function(o, i) {
+                o.classList.toggle('selected', selectedOptions.indexOf(i) !== -1);
+            });
+            updateSelectedCount();
+            var cancelBtn = document.getElementById('cancelBtn');
+            if (selectedOptions.length > 0) { cancelBtn.classList.add('show'); }
+            else { cancelBtn.classList.remove('show'); }
+            if (selectedOptions.length === q.correct.length) {
+                document.getElementById('nextBtn').disabled = false;
+                submitAnswer();
+            }
+        } else {
+            selectedOptions = [idx];
+            var opts = document.querySelectorAll('.option');
+            opts.forEach(function(o, i) { o.classList.toggle('selected', i === idx); });
+            updateSelectedCount();
+            document.getElementById('cancelBtn').classList.add('show');
+            document.getElementById('nextBtn').disabled = false;
+            submitAnswer();
+        }
+    }
+
+    function submitAnswer() {
+        answered = true;
+        var q = questions[currentQuestion];
+        var isCorrect = selectedOptions.length === q.correct.length &&
+            selectedOptions.every(function(i){ return q.correct.indexOf(i) !== -1; });
+        var opts = document.querySelectorAll('.option');
+        opts.forEach(function(o, i) {
+            o.classList.remove('selected');
+            if (q.correct.indexOf(i) !== -1) { o.classList.add('correct'); }
+            else if (selectedOptions.indexOf(i) !== -1) { o.classList.add('incorrect'); }
+            o.classList.add('disabled');
+        });
+        var tag = document.getElementById('resultTag');
+        tag.textContent = isCorrect ? '✓ Correct' : '✗ Incorrect';
+        tag.className = 'result-tag ' + (isCorrect ? 'correct' : 'incorrect');
+        document.getElementById('rationaleText').textContent = q.rationale;
+        document.getElementById('rationale').classList.add('show');
+        document.getElementById('cancelBtn').classList.remove('show');
+        document.getElementById('nextBtn').disabled = false;
+    }
+
+    function cancelSelection() {
+        selectedOptions = [];
+        var opts = document.querySelectorAll('.option');
+        opts.forEach(function(o) { o.classList.remove('selected','correct','incorrect','disabled'); });
+        document.getElementById('rationale').classList.remove('show');
+        document.getElementById('resultTag').innerHTML = '';
+        document.getElementById('resultTag').className = 'result-tag';
+        document.getElementById('cancelBtn').classList.remove('show');
+        document.getElementById('nextBtn').disabled = true;
+        answered = false;
+        updateSelectedCount();
+    }
+
+    function skipQuestion() {
+        if (!answered) {
+            cancelSelection();
+        }
+        nextCard();
+    }
+
+    function nextCard() {
+        if (currentQuestion < questions.length - 1) { currentQuestion++; loadQuestion(); }
+        else { currentQuestion = 0; loadQuestion(); }
+    }
+
+    function previousCard() {
+        if (currentQuestion > 0) { currentQuestion--; loadQuestion(); }
+    }
+
+    function randomCard() {
+        var idx;
+        do { idx = Math.floor(Math.random() * questions.length); }
+        while (idx === currentQuestion && questions.length > 1);
+        currentQuestion = idx;
+        loadQuestion();
+    }
+
+    function buildChapterGrid() {
+        var grid = document.getElementById('chapterGrid');
+        grid.innerHTML = '';
+        var currentCh = questions[currentQuestion].chapter;
+        chapterList.forEach(function(item) {
+            var ch = item.ch;
+            var card = document.createElement('div');
+            card.className = 'ch-card' + (ch === currentCh ? ' active' : '');
+            card.id = 'ch-card-' + ch;
+            card.setAttribute('data-name', ('chapter ' + ch + ' ' + item.name).toLowerCase());
+            card.innerHTML = '<div class="ch-num">' + ch + '</div><div class="ch-info"><div class="ch-title">Ch ' + ch + ': ' + item.name + '</div><div class="ch-count">' + item.count + ' questions</div></div>';
+            card.onclick = (function(c){ return function(){ jumpToChapter(c); }; })(ch);
+            grid.appendChild(card);
+        });
+        var active = document.getElementById('ch-card-' + currentCh);
+        if (active) setTimeout(function(){ active.scrollIntoView({block:'nearest',behavior:'smooth'}); }, 50);
+    }
+
+    function jumpToChapter(ch) {
+        currentQuestion = chapterIndex[ch].firstIdx;
+        loadQuestion();
+        closeChapterModal();
+    }
+
+    function openChapterModal() {
+        buildChapterGrid();
+        document.getElementById('chSearch').value = '';
+        document.getElementById('chapterModal').classList.add('open');
+    }
+
+    function closeChapterModal() {
+        document.getElementById('chapterModal').classList.remove('open');
+    }
+
+    function filterChapters(query) {
+        var q = query.toLowerCase().trim();
+        document.querySelectorAll('.ch-card').forEach(function(card) {
+            card.classList.toggle('hidden', q !== '' && !card.getAttribute('data-name').includes(q));
+        });
+    }
+
+    document.getElementById('chapterModal').addEventListener('click', function(e) {
+        if (e.target === this) closeChapterModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (document.getElementById('chapterModal').classList.contains('open')) {
+            if (e.key === 'Escape') closeChapterModal();
+            return;
+        }
+        if (e.key >= '1' && e.key <= '5') {
+            var idx = parseInt(e.key) - 1;
+            if (idx < questions[currentQuestion].opts.length) selectOption(idx);
+        } else if (e.key >= 'a' && e.key <= 'e') { selectOption(e.key.charCodeAt(0) - 97);
+        } else if (e.key >= 'A' && e.key <= 'E') { selectOption(e.key.charCodeAt(0) - 65);
+        } else if (e.key === 'ArrowLeft' && !document.getElementById('prevBtn').disabled) { previousCard();
+        } else if (e.key === 'ArrowRight' && !document.getElementById('nextBtn').disabled) { nextCard();
+        } else if (e.key === 'Escape' && document.getElementById('cancelBtn').classList.contains('show')) { cancelSelection();
+        } else if (e.key === 'r' || e.key === 'R') { randomCard();
+        } else if (e.key === 's' || e.key === 'S') { skipQuestion();
+        }
+    });
+
+    function loadQuestion() {
+        var q = questions[currentQuestion];
+        if (!q) return;
+        selectedOptions = [];
+        answered = false;
+        document.getElementById('chapterName').textContent = 'Ch ' + q.chapter + ': ' + q.chapName;
+        document.getElementById('qTypeBadge').textContent = isMultiSelect(q) ? 'Multiple' : 'Single';
+        document.getElementById('questionNumber').textContent = q.displayNumber;
+        document.getElementById('question').textContent = q.q;
+        document.getElementById('counter').textContent = (currentQuestion + 1) + '/' + questions.length;
+        document.getElementById('rationale').classList.remove('show');
+        document.getElementById('resultTag').innerHTML = '';
+        document.getElementById('resultTag').className = 'result-tag';
+        document.getElementById('cancelBtn').classList.remove('show');
+        document.getElementById('nextBtn').disabled = true;
+        document.getElementById('prevBtn').disabled = currentQuestion === 0;
+        var pct = ((currentQuestion + 1) / questions.length * 100).toFixed(1);
+        document.getElementById('progressBar').style.width = pct + '%';
+        var container = document.getElementById('options');
+        container.innerHTML = '';
+        q.opts.forEach(function(opt, i) {
+            var div = document.createElement('div');
+            div.className = 'option';
+            div.innerHTML = '<div class="option-letter">' + String.fromCharCode(65 + i) + '</div><div>' + opt + '</div>';
+            div.onclick = (function(idx){ return function(){ selectOption(idx); }; })(i);
+            container.appendChild(div);
+        });
+        updateSelectedCount();
+        document.getElementById('questionArea').scrollTop = 0;
+    }
+
+    window.previousCard = previousCard;
+    window.nextCard = nextCard;
+    window.skipQuestion = skipQuestion;
+    window.cancelSelection = cancelSelection;
+    window.randomCard = randomCard;
+    window.openChapterModal = openChapterModal;
+    window.closeChapterModal = closeChapterModal;
+    window.filterChapters = filterChapters;
+
+    loadQuestion();
+})();
+</script>
+</body>
+</html>
